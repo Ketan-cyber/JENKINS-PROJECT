@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee/Admin Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 400px;
+            margin: 100px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .dashboard {
+            display: none;
+            max-width: 800px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .dashboard h2 {
+            text-align: center;
+        }
+        .logout-btn {
+            background: #dc3545;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="loginContainer">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+</div>
+
+<div class="dashboard" id="employeeDashboard">
+    <h2>Employee Dashboard</h2>
+    <p>Welcome, Employee! You can see your tasks here.</p>
+    <ul>
+        <li>Task 1: Complete the report</li>
+        <li>Task 2: Attend team meeting</li>
+        <li>Task 3: Update timesheet</li>
+    </ul>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+</div>
+
+<div class="dashboard" id="adminDashboard">
+    <h2>Admin Dashboard</h2>
+    <p>Welcome, Admin! You can manage employees and tasks.</p>
+    <ul>
+        <li>Manage Employee Profiles</li>
+        <li>Assign Tasks</li>
+        <li>View Reports</li>
+    </ul>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+</div>
+
+<script>
+    // Define login credentials
+    const users = [
+        { username: "employee1", password: "emp123", role: "employee" },
+        { username: "admin1", password: "admin123", role: "admin" }
+    ];
+
+    function login() {
+        const userInput = document.getElementById("username").value;
+        const passInput = document.getElementById("password").value;
+
+        const user = users.find(u => u.username === userInput && u.password === passInput);
+        if (!user) {
+            alert("Invalid username or password");
+            return;
+        }
+
+        document.getElementById("loginContainer").style.display = "none";
+
+        if (user.role === "employee") {
+            document.getElementById("employeeDashboard").style.display = "block";
+        } else if (user.role === "admin") {
+            document.getElementById("adminDashboard").style.display = "block";
+        }
+    }
+
+    function logout() {
+        document.getElementById("loginContainer").style.display = "block";
+        document.getElementById("employeeDashboard").style.display = "none";
+        document.getElementById("adminDashboard").style.display = "none";
+        document.getElementById("username").value = "";
+        document.getElementById("password").value = "";
+    }
+</script>
+
+</body>
+</html>
+
